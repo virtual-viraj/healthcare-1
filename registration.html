@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Scheme Registration | MoHFW</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style1.css">
+
+
+    <link rel="stylesheet" href="style.css">
+
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+
+<body>
+
+    <header>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg" alt="India Emblem">
+        <div>
+            <h1>Scheme Registration</h1>
+            <small>Ministry of Health & Family Welfare</small>
+        </div>
+    </header>
+
+    <section id="registration">
+        <h2>Join Government Health Schemes</h2>
+
+        <p class="section-desc">
+            Fill the form below to apply for Ministry of Health & Family Welfare schemes.
+        </p>
+
+        <form id="schemeForm" class="reg-form">
+
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Mobile Number</label>
+                <input type="tel" id="mobile" required>
+            </div>
+
+            <div class="form-group">
+                <label>Email ID</label>
+                <input type="email" id="email" required>
+            </div>
+
+            <div class="form-group">
+                <label>Aadhaar Number</label>
+                <input type="text" id="aadhaar" required>
+            </div>
+
+            <div class="form-group">
+                <label>Select Scheme</label>
+                <select id="scheme" required>
+                    <option value="">-- Select --</option>
+                    <option>Ayushman Bharat</option>
+                    <option>National Health Mission</option>
+                    <option>Janani Suraksha Yojana</option>
+                    <option>Mission Indradhanush</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>State</label>
+                <input type="text" id="state" required>
+            </div>
+
+            <button type="submit" class="submit-btn">Submit Registration</button>
+
+            <p id="formMessage"></p>
+        </form>
+    </section>
+
+    <script>
+        $(document).ready(function () {
+            $("#schemeForm").submit(function (e) {
+                e.preventDefault();
+
+                $("#formMessage")
+                    .css("color", "green")
+                    .text("✅ Registration submitted successfully! Our team will contact you soon.");
+
+                this.reset();
+            });
+        });
+    </script>
+
+</body>
+
+</html>
